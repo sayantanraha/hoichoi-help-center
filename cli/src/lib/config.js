@@ -2,8 +2,9 @@
 //
 // Loads:
 //   HC_API_SECRET      — required for /api/* calls
-//   NUGGET_BASIC_AUTH  — only for `hc tickets nugget-token`
-//   NUGGET_CLIENT_ID   — same
+//
+// Nugget credentials are NOT read here: `hc tickets nugget-token` proxies the
+// deployed /api/nugget-token function, which holds them server-side.
 //
 // Optional overrides:
 //   HC_BASE_URL        — defaults to https://hoichoi-help-center.vercel.app
@@ -56,8 +57,6 @@ loadEnvFile();
 export const config = {
   baseUrl:           process.env.HC_BASE_URL || DEFAULT_BASE,
   hcApiSecret:       process.env.HC_API_SECRET || "",
-  nuggetBasicAuth:   process.env.NUGGET_BASIC_AUTH || "",
-  nuggetClientId:    process.env.NUGGET_CLIENT_ID || "",
   firestoreProject:  FIRESTORE_PROJECT,
   firebaseApiKey:    FIREBASE_API_KEY,
 };

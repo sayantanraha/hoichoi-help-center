@@ -26,20 +26,6 @@ export function doctorCommand(program) {
         hint: "Add to ~/.hc-cli.env or export HC_API_SECRET=...",
       });
 
-      checks.push({
-        name: "NUGGET_BASIC_AUTH (optional)",
-        ok: !!config.nuggetBasicAuth,
-        detail: config.nuggetBasicAuth ? "set" : "not set",
-        warning: true,
-      });
-
-      checks.push({
-        name: "NUGGET_CLIENT_ID (optional)",
-        ok: !!config.nuggetClientId,
-        detail: config.nuggetClientId || "not set",
-        warning: true,
-      });
-
       const ping = await pingBaseUrl();
       checks.push({
         name: `Base URL reachable (${config.baseUrl})`,

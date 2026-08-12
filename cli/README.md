@@ -35,13 +35,12 @@ Create `~/.hc-cli.env` (or set the same env vars in your shell):
 # Required for any API call
 HC_API_SECRET=...
 
-# Required only for `hc tickets nugget-token`
-NUGGET_BASIC_AUTH=...
-NUGGET_CLIENT_ID=...
-
 # Optional — defaults to https://hoichoi-help-center.vercel.app
 HC_BASE_URL=http://localhost:3000
 ```
+
+Nugget credentials are **not** needed here. `hc tickets nugget-token` calls the
+deployed `/api/nugget-token` function, which holds them server-side.
 
 Get the secret from Sayantan R. or the hoichoi password vault. **Never commit
 your `.env`.**
