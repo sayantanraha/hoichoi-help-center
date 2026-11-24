@@ -130,10 +130,19 @@ module.exports = async function handler(req, res) {
 </html>`;
 
   // ── Brevo API payload ─────────────────────────────────────────────────────
+  // The From ADDRESS must stay on hoichoi.tv: Brevo only accepts a registered
+  // and verified sender, and using the customer's own domain (gmail/yahoo/
+  // outlook) would fail DMARC at the receiving end — those tickets would
+  // bounce or be quarantined rather than arrive.
+  // So the customer's identity rides in the From DISPLAY NAME and in Reply-To,
+  // which is what agents and mail clients actually act on.
+  const safeName   = String(name).replace(/[\r\n]+/g, ' ').trim();
+  const senderName = `${safeName} via hoichoi Help Center`.slice(0, 70);
+
   const brevoPayload = {
-    sender:  { name: 'hoichoi Help Center', email: 'noreply@hoichoi.tv' },
+    sender:  { name: senderName, email: 'noreply@hoichoi.tv' },
     to:      [{ email: 'support@hoichoi.tv', name: 'hoichoi Support' }],
-    replyTo: { email, name },
+    replyTo: { email, name: safeName },
     subject: `[Help Center] ${category} — ${subcategory}`,
     htmlContent: html,
   };
