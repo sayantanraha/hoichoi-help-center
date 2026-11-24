@@ -226,7 +226,7 @@ const STRINGS = {
     heroSubtitle: 'Search help articles or browse categories below',
     searchPlaceholder: 'e.g. Renew subscription, Activate TV, Parental control...',
     searchBtn: 'Search',
-    quickSearches: ['Reset password', 'bKash payment', 'Cancel subscription', 'Smart TV setup'],
+    quickSearches: ['Activate TV', 'Download', 'Parental Control', 'Subscription Renewal'],
     browseByCategory: 'Browse by category', popularArticles: 'Popular articles',
     articlesLabel: 'articles', videoLabel: 'Video',
     seeAllResultsFor: 'See all results for',
@@ -299,7 +299,7 @@ const STRINGS = {
     heroSubtitle: 'হেল্প আর্টিকেল সার্চ করুন বা নিচের ক্যাটাগরি ব্রাউজ করুন',
     searchPlaceholder: 'যেমন: সাবস্ক্রিপশন নবায়ন, টিভি অ্যাক্টিভেট, প্যারেন্টাল কন্ট্রোল...',
     searchBtn: 'সার্চ',
-    quickSearches: ['পাসওয়ার্ড রিসেট', 'বিকাশ পেমেন্ট', 'সাবস্ক্রিপশন ক্যান্সেল', 'স্মার্ট টিভি সেটআপ'],
+    quickSearches: ['এক্টিভেট টিভি', 'ডাউনলোড', 'পেরেন্টাল কন্ট্রোল', 'সাবস্ক্রিপশন রিনিউয়াল'],
     browseByCategory: 'ক্যাটাগরি অনুযায়ী ব্রাউজ করুন', popularArticles: 'জনপ্রিয় আর্টিকেল',
     articlesLabel: 'আর্টিকেল', videoLabel: 'ভিডিও',
     seeAllResultsFor: 'সব রেজাল্ট দেখুন',
@@ -383,7 +383,7 @@ const FORM_CATEGORIES = [
     deviceTriggerSubs: ['TV activation issue', 'Device limit reached', 'Remove a linked device'],
     attachmentTriggerSubs: [],
     subs: [
-      "Can't log in / Login error", "OTP not received", "Reset password",
+      "Can't log in / Login error", "OTP not received",
       "TV activation issue", "Account hacked / unauthorized access", "Forced logout",
       "Device limit reached", "Remove a linked device", "Update account info",
       "Delete my account", "Parental control issues", "Can't log in from another country",
@@ -465,7 +465,7 @@ const FORM_CATEGORIES = [
     deviceTriggerSubs: [],
     attachmentTriggerSubs: [],
     subs: [
-      'Jio (STB / Mobile)', 'Airtel Xstream', 'Amazon Prime Video / Amazon.in',
+      'Jio (STB / Mobile)', 'Amazon Prime Video / Amazon.in',
       'Daraz', 'Grameenphone (GP)', 'Banglalink', 'Other bundle / partner',
     ],
   },
@@ -824,14 +824,14 @@ const TicketModal = ({ onClose, lang = 'en' }) => {
         description: form.description.trim(),
         attachment,
       };
-      const res = await fetch('/api/create-ticket', {
+      const res = await fetch('/api/send-ticket', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'X-HC-Secret': HC_API_SECRET },
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        if (window._logApiError) window._logApiError('/api/create-ticket', res.status, data.error || 'Ticket creation failed');
+        if (window._logApiError) window._logApiError('/api/send-ticket', res.status, data.error || 'Ticket creation failed');
         setErrors({ submit: data.error || S.errSubmit });
         setSubmitting(false);
         return;

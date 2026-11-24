@@ -131,7 +131,7 @@ module.exports = async function handler(req, res) {
 
   // ── Brevo API payload ─────────────────────────────────────────────────────
   const brevoPayload = {
-    sender:  { name: 'hoichoi Help Center', email: 'hoichoiqa@gmail.com' },
+    sender:  { name: 'hoichoi Help Center', email: 'noreply@hoichoi.tv' },
     to:      [{ email: 'support@hoichoi.tv', name: 'hoichoi Support' }],
     replyTo: { email, name },
     subject: `[Help Center] ${category} — ${subcategory}`,
